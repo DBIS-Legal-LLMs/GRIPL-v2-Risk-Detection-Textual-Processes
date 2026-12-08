@@ -1,0 +1,46 @@
+# Cost pilot for GPT-5: GRIPL and baseline on Human Resources (10 test cases), all four modalities, 1 repetition.
+# Purpose: measure the real cost per run before the final GPT-5 runs. After the run, read the cost in
+# openrouter.ai -> Activity (filter model openai/gpt-5) and extrapolate:
+#   cost of the final run ~ cost of this pilot (per model) x 93/10 x 3
+# Same settings as the final configs (seed 24523833, no RAG, activitiesOnly, pairedOnly).
+# temperature/topP are not set: GPT-5 is a reasoning model and does not support them (OpenRouter lists only
+# reasoning_effort, seed, response_format, ... as supported parameters for openai/gpt-5); it runs with its defaults.
+# timeoutSeconds 600: long reasoning answers can exceed the default of 240 s.
+# Run via the UI (Import YAML) and keep the evaluation page open until it has finished.
+
+defaultEvaluationEndpoint: /gdpr/analysis/prompt-engineering
+seed: 24523833
+maxConcurrent: 10
+repetitions: 1
+
+modalities:
+  - BPMN
+  - TEXT
+  - BPMN_WITH_TEXT
+  - TEXT_WITH_BPMN
+pairedOnly: true
+activitiesOnly: true
+
+useRag: false
+# Set explicitly: the backend defaults to true, which fails every test case when useRag is false
+evaluateRag: false
+
+models:
+  # - label: GPT-5
+  #   llmProps:
+  #     baseUrl: https://openrouter.ai/api/v1
+  #     modelName: openai/gpt-5
+  #     apiKey: ${OPENAI_API_KEY}
+  #     timeoutSeconds: 600
+  # The same model with the baseline of every modality (no GRIPL prompt engineering, no RAG)
+  - label: GPT-5 Baseline
+    evaluationEndpoint: /gdpr/analysis/baseline
+    llmProps:
+      baseUrl: https://openrouter.ai/api/v1
+      modelName: openai/gpt-5
+      apiKey: ${OPENAI_API_KEY}
+      timeoutSeconds: 600
+
+# Human Resources Processes
+datasets:
+  - 9
