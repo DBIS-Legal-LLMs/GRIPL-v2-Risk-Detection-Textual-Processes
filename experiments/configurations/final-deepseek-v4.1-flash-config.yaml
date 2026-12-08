@@ -1,0 +1,48 @@
+defaultEvaluationEndpoint: /gdpr/analysis/prompt-engineering
+seed: 24523833
+maxConcurrent: 10
+repetitions: 3
+
+modalities:
+  - BPMN
+  - TEXT
+  - BPMN_WITH_TEXT
+  - TEXT_WITH_BPMN
+# Only test cases with a BPMN model and a labeled text, so all modalities are scored on the same processes
+pairedOnly: true
+# Text consists of activities only; BPMN would otherwise also score events, gateways and data objects
+activitiesOnly: true
+
+useRag: false
+# Set explicitly: the backend defaults to true, which fails every test case when useRag is false
+evaluateRag: false
+
+models:
+  # - label: DeepSeek-V4.1-Flash
+  #   llmProps:
+  #     baseUrl: https://openrouter.ai/api/v1
+  #     modelName: deepseek/deepseek-v4.1-flash
+  #     apiKey: ${OPENAI_API_KEY}
+  #     temperature: 0.1
+  #     topP: 1
+  #     timeoutSeconds: 600
+  # The same model with the baseline of every modality (no GRIPL prompt engineering, no RAG)
+  - label: DeepSeek-V4.1-Flash Baseline
+    evaluationEndpoint: /gdpr/analysis/baseline
+    llmProps:
+      baseUrl: https://openrouter.ai/api/v1
+      modelName: deepseek/deepseek-v4.1-flash
+      apiKey: ${OPENAI_API_KEY}
+      temperature: 0.1
+      topP: 1
+      timeoutSeconds: 600
+
+# All datasets: 8 Hospital, 9 HR (development), 10 Commercial, 11 Logistics & Production, 12 Other,
+# 13 University (test)
+datasets:
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13

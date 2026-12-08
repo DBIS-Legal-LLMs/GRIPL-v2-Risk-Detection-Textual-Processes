@@ -1,0 +1,49 @@
+# Cost pilot for DeepSeek V4.1 Flash: GRIPL and baseline on Human Resources (10 test cases), all four modalities,
+# 1 repetition.
+# Purpose: measure the real cost before the final runs. Run the two models one after the other (comment out the other
+# one) so that their costs can be measured separately on the key usage, then extrapolate:
+#   cost of the final run ~ cost of this pilot (per model) x 93/10 x 3
+# Same settings as the final gpt-oss-20b configs: seed 24523833, temperature 0.1, topP 1, no RAG, activitiesOnly,
+# pairedOnly. timeoutSeconds 600: long reasoning answers can exceed the default of 240 s.
+# Run via the UI (Import YAML) and keep the evaluation page open until it has finished.
+
+defaultEvaluationEndpoint: /gdpr/analysis/prompt-engineering
+seed: 24523833
+maxConcurrent: 10
+repetitions: 1
+
+modalities:
+  - BPMN
+  - TEXT
+  - BPMN_WITH_TEXT
+  - TEXT_WITH_BPMN
+pairedOnly: true
+activitiesOnly: true
+
+useRag: false
+# Set explicitly: the backend defaults to true, which fails every test case when useRag is false
+evaluateRag: false
+
+models:
+  - label: DeepSeek-V4.1-Flash
+    llmProps:
+      baseUrl: https://openrouter.ai/api/v1
+      modelName: deepseek/deepseek-v4.1-flash
+      apiKey: ${OPENAI_API_KEY}
+      temperature: 0.1
+      topP: 1
+      timeoutSeconds: 600
+  # The same model with the baseline of every modality (no GRIPL prompt engineering, no RAG)
+  # - label: DeepSeek-V4.1-Flash Baseline
+  #   evaluationEndpoint: /gdpr/analysis/baseline
+  #   llmProps:
+  #     baseUrl: https://openrouter.ai/api/v1
+  #     modelName: deepseek/deepseek-v4.1-flash
+  #     apiKey: ${OPENAI_API_KEY}
+  #     temperature: 0.1
+  #     topP: 1
+  #     timeoutSeconds: 600
+
+# Human Resources Processes
+datasets:
+  - 9

@@ -18,7 +18,7 @@ import org.mockito.Mockito.mock
 class TextEvaluationRunnerTest {
 
     // Worked example of the documentation
-    private val text = "Der Kunde füllt das Formular aus. Ein Mitarbeiter prüft die Identität und speichert die " +
+    private val text = "Das Buro erfasst die Kundendaten. Ein Mitarbeiter prüft die Identität und speichert die " +
         "Daten im CRM. Danach wird eine Bestätigung versendet."
 
     private fun label(id: String, passage: String, critical: Boolean): TextLabel {
@@ -29,7 +29,7 @@ class TextEvaluationRunnerTest {
     private val testCase = EvaluationData(
         id = 9, name = "Kunde", bpmnXml = null, expectedValues = emptyList(), datasetId = 1, processText = text,
         textLabels = listOf(
-            label("g1", "Der Kunde füllt das Formular aus", true),
+            label("g1", "Das Buro erfasst die Kundendaten", true),
             label("g2", "Ein Mitarbeiter prüft die Identität", true),
             label("g3", "speichert die Daten im CRM", true),
             label("g4", "wird eine Bestätigung versendet", false),
@@ -38,7 +38,7 @@ class TextEvaluationRunnerTest {
 
     private fun response(p3Critical: Boolean): AnalysisResponse {
         val extracted = listOf(
-            AnalysisResponse.ExtractedActivity("p1", "Formular ausfüllen", "Der Kunde füllt das Formular aus."),
+            AnalysisResponse.ExtractedActivity("p1", "Formular ausfüllen", "Das Buro erfasst die Kundendaten."),
             AnalysisResponse.ExtractedActivity("p2", "Identität prüfen", "Ein Mitarbeiter prüft die Identität und speichert die Daten im CRM."),
             // paraphrased, not locatable
             AnalysisResponse.ExtractedActivity("p3", "Bestätigung", "Die Bestätigung wird verschickt"),

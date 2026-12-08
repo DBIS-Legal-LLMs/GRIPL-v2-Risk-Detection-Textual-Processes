@@ -18,16 +18,16 @@ class TextScoringTest {
     /** The worked example of the analysis document (section 3.4). */
     @Nested
     inner class WorkedExample {
-        private val text = "Der Kunde füllt das Formular aus. Ein Mitarbeiter prüft die Identität und speichert die " +
+        private val text = "Das Buro erfasst die Kundendaten. Ein Mitarbeiter prüft die Identität und speichert die " +
             "Daten im CRM. Danach wird eine Bestätigung versendet."
         private val labels = listOf(
-            label(text, "g1", "Der Kunde füllt das Formular aus", true),
+            label(text, "g1", "Das Buro erfasst die Kundendaten", true),
             label(text, "g2", "Ein Mitarbeiter prüft die Identität", true),
             label(text, "g3", "speichert die Daten im CRM", true),
             label(text, "g4", "wird eine Bestätigung versendet", false),
         )
         private val predictions = listOf(
-            PredictedActivity("p1", "Der Kunde füllt das Formular aus.", true),
+            PredictedActivity("p1", "Das Buro erfasst die Kundendaten.", true),
             PredictedActivity("p2", "Ein Mitarbeiter prüft die Identität und speichert die Daten im CRM.", true),
             // paraphrased, not locatable
             PredictedActivity("p3", "Die Bestätigung wird verschickt", false),
